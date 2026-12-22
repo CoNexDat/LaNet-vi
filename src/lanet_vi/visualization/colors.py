@@ -7,7 +7,12 @@ black. The stop lists are the C++ ones verbatim: some stops lie outside [0, 1]
 the extreme indices saturate; the results are clamped as the SVG writer did.
 """
 
-import matplotlib.colors as mcolors
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import matplotlib.colors as mcolors
 
 from lanet_vi.models.config import BackgroundColor, ColorScheme
 
@@ -215,6 +220,8 @@ def create_matplotlib_colormap(
         Matplotlib colormap over ``[0, 1]``; stops outside that range are clipped to
         it, so the map starts and ends on the saturated colors
     """
+    import matplotlib.colors as mcolors
+
     stops = get_color_scale(color_scheme)
     first, last = stops[0][1], stops[-1][1]
     positions = [min(max((p - first) / (last - first), 0.0), 1.0) for _, p in stops]

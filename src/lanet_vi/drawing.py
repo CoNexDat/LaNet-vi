@@ -16,12 +16,17 @@ Examples
 >>> nx.draw(G, pos, node_size=20)
 """
 
+from __future__ import annotations
+
 from collections.abc import Hashable
+from typing import TYPE_CHECKING
 
 import networkx as nx
 import numpy as np
-from matplotlib.axes import Axes
-from matplotlib.figure import Figure
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 from lanet_vi.core.network import Network
 from lanet_vi.models.config import LaNetConfig
@@ -164,6 +169,8 @@ def draw(
     >>> fig = draw(G)
     >>> fig.savefig("les_miserables.png")
     """
+    from matplotlib.axes import Axes
+
     if ax is not None and not isinstance(ax, Axes):
         raise TypeError(f"ax must be matplotlib Axes, not {type(ax).__name__}")
     network, _ = _network(G, config)

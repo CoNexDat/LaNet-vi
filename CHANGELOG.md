@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Decomposition and default layout now work without importing Matplotlib, so other renderers can use the geometry independently. The standard installation still includes Matplotlib for drawing and community palettes.
+
 - A NetworkX example, `examples/networkx_example.py`, and a docs page, "Using LaNet-vi
   from NetworkX", that draw a 2,000-node `nx.random_internet_as_graph` with
   `nx.spring_layout` and with `lanet_vi.draw` side by side, and check that LaNet-vi's
