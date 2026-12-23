@@ -1,15 +1,19 @@
 """Main Network class for LaNet-vi."""
 
+from __future__ import annotations
+
 import copy
 import time
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import networkx as nx
 import numpy as np
-from matplotlib.axes import Axes
-from matplotlib.figure import Figure
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 from lanet_vi.community import CommunityResult, detect_communities
 from lanet_vi.decomposition.dcores import compute_dcores, find_components_by_dcore
@@ -31,7 +35,7 @@ from lanet_vi.models.config import (
 )
 from lanet_vi.models.graph import Component, DecompositionResult, VisualizationLayout
 from lanet_vi.visualization.colors import compute_shell_color, default_node_color, scale_color
-from lanet_vi.visualization.community_viz import assign_node_colors_by_community
+from lanet_vi.visualization.edges import select_visible_edges
 from lanet_vi.visualization.lanet_layout import (
     LayoutComponent,
     LayoutParameters,
@@ -39,11 +43,6 @@ from lanet_vi.visualization.lanet_layout import (
     clusters_by_index,
     component_tree,
     compute_lanet_layout,
-)
-from lanet_vi.visualization.matplotlib_renderer import (
-    draw_network,
-    render_network,
-    select_visible_edges,
 )
 
 logger = get_logger(__name__)
@@ -141,7 +140,7 @@ class Network:
         cls,
         file_path: Path | str,
         config: LaNetConfig | None = None,
-    ) -> "Network":
+    ) -> Network:
         """
         Create Network from edge list file.
 
@@ -533,6 +532,8 @@ class Network:
         if self.colors_by_community and self.communities is not None:
             # Community colors (the edges follow them below, as they follow the shell
             # colors); nodes of no community are gray
+            from lanet_vi.visualization.community_viz import assign_node_colors_by_community
+
             node_colors = assign_node_colors_by_community(
                 self.communities, node_positions, colormap=self.config.community.colormap
             )
@@ -701,6 +702,8 @@ class Network:
         if layout is None:
             layout = self.compute_layout()
 
+        from lanet_vi.visualization.matplotlib_renderer import render_network
+
         render_network(
             self.graph,
             layout,
@@ -749,6 +752,8 @@ class Network:
 
         if layout is None:
             layout = self.compute_layout()
+
+        from lanet_vi.visualization.matplotlib_renderer import draw_network
 
         return draw_network(
             self.graph,
