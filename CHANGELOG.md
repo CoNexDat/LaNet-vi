@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- The lockfile now pins `nbconvert` 7.18.0 (was 7.17.2), which replaces the unmaintained
+  `bleach` 6.4.0 sanitizer with `turbohtml`. That removes GHSA-g75f-g53v-794x from the
+  locked tree. `bleach` arrived only through the `dev` extra (`jupyter` → `nbconvert`);
+  `pip install lanet-vi` never installed it.
+
 ### Added
 
 - Decomposition and default layout now work without importing Matplotlib, so other renderers can use the geometry independently. The standard installation still includes Matplotlib for drawing and community palettes.
