@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- The lockfile now pins `pillow` 13.1.0 (was 13.0.0), which fixes
+  GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940. Pillow is pulled in by matplotlib
+  and is part of a standard `pip install lanet-vi`.
+
 ### Added
 
 - Decomposition and default layout now work without importing Matplotlib, so other renderers can use the geometry independently. The standard installation still includes Matplotlib for drawing and community palettes.
